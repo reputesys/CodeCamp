@@ -1,3 +1,11 @@
 .columns {
   display: flex;
 }
+
+.left-column {
+  flex: 1;
+}
+
+.right-column {
+  flex: 3;
+}
