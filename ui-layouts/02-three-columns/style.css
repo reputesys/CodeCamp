@@ -25,3 +25,11 @@
   padding: 20px;
   background-color: #e8f5e9;
 }
+
+@media (max-width: 900px) {
+  .left-column,
+  .middle-column,
+  .right-column {
+    flex: 1 1 calc(50% - 10px);
+  }
+}
