@@ -1,0 +1,23 @@
+* {
+  box-sizing: border-box;
+}
+
+.columns {
+  display: flex;
+  gap: 20px;
+}
+
+.left-column {
+  flex: 1;
+  padding: 20px;
+}
+
+.middle-column {
+  flex: 1;
+  padding: 20px;
+}
+
+.riht-column {
+  flex: 1;
+  padding: 20px;
+}
