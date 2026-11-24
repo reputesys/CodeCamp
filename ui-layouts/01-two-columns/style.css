@@ -5,8 +5,12 @@
 
 .left-column {
   flex: 1;
+  padding: 20px;
+  background-color: #e3f2fd;
 }
 
 .right-column {
   flex: 3;
+  padding: 20px;
+  background-color: #e8f5e9;
 }
