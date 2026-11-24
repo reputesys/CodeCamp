@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 .columns {
   display: flex;
   gap: 20px; 
