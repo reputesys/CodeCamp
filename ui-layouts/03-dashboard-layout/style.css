@@ -37,6 +37,10 @@ main {
 
 @media (max-width: 600px) {
   .menu-toggle {
-    display: block
+    display: block;
+  }
+  
+  .sidebar {
+    display: none;
   }
 }
