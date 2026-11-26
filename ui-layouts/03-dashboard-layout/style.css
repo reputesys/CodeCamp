@@ -23,3 +23,8 @@ main {
   align-items: center;
   justify-content: center;
 }
+
+.dashboard-main {
+  padding: 24px;
+  background-color: #ffffff;
+}
