@@ -5,3 +5,7 @@
 main {
   display: flex;
 }
+
+.sidebar {
+  width: 250px;
+}
