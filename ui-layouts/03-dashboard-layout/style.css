@@ -44,3 +44,8 @@ main {
     display: none;
   }
 }
+
+
+.sidebar.is-open {
+  display: block;
+}
