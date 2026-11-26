@@ -43,9 +43,8 @@ main {
   .sidebar {
     display: none;
   }
-}
-
-
-.sidebar.is-open {
-  display: block;
+  
+  .sidebar.is-open {
+    display: block;
+  }
 }
