@@ -35,3 +35,9 @@ main {
   background-color: #f1f5f9;
   flex: 1;
 }
+
+.stats-grid {
+  display: grid;
+  grid-template-column: repeat(4, 1fr);
+  gap: 20px;
+}
