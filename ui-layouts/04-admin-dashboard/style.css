@@ -6,3 +6,11 @@ main {
   display: flex;
   min-height: 100vh;
 }
+
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 24px;
+  background-color: #1e293b;
+  color: white;
+}
