@@ -41,3 +41,10 @@ main {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
+
+.stat-card {
+  background-color: white;
+  padding: 24px;
+  border-radius: 15px;
+  box-shadow: 5px 15px #1e293b;
+}
