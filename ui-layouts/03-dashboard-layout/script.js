@@ -4,7 +4,7 @@ menuButton.addEventListener("click", function() {
     sidebar.classList.toggle("is-open");
     
     menuButton.setAttribute(
-    "aria-expanded"
+    "aria-expanded",
     sidebar.classList.contains("is-open")
     );
 });
