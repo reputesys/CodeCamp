@@ -14,3 +14,7 @@ main {
   background-color: #1e293b;
   color: white;
 }
+
+.dashboard-content {
+  flex: 1;
+}
