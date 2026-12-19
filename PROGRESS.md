@@ -110,3 +110,27 @@ external links) -> validate -> push -> submit.
 - Validator on any live page:
   `https://validator.w3.org/nu/?doc=<url-encoded-url>`
 - Git: `gh` needs `GH_TOKEN="$GITHUB_TOKEN" gh ...`
+
+## Workflow change (2026-12-19): learner codes OFFLINE
+
+The learner finds the in-sandbox editor (code-server) awkward and will edit on
+their own machine, then push. Consequences:
+
+- The tutor reviews the PUSHED repo, not local files. Always `git pull` first and
+  check `git log -1` matches what the learner says they pushed.
+- The learner must push before asking for a review, or the tutor reads stale code.
+- Validation runs against the live Pages URL after a push:
+  `https://validator.w3.org/nu/?doc=<encoded-url>`
+- Local setup for the learner: Git + VS Code + Live Server extension, clone the
+  repo, edit, then Source Control -> stage -> commit -> push.
+
+### Local gotchas that break the Pages deploy (worth 15 points on this task)
+
+- **Case sensitivity.** Windows/macOS are case-insensitive; GitHub Pages runs on
+  Linux and is case-sensitive. `images/Profile.png` works locally and 404s live.
+  Keep every filename lowercase.
+- **HTML paths always use forward slashes**, even on Windows:
+  `images/profile.png`, never `images\profile.png`.
+- **A leading `/` means domain root**, not the repo folder. On this project use
+  relative paths only (`images/x.png`, `pages/contact.html`, `../index.html`).
+- Do not commit `.DS_Store` or `Thumbs.db`.
