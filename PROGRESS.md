@@ -134,3 +134,19 @@ their own machine, then push. Consequences:
 - **A leading `/` means domain root**, not the repo folder. On this project use
   relative paths only (`images/x.png`, `pages/contact.html`, `../index.html`).
 - Do not commit `.DS_Store` or `Thumbs.db`.
+
+## Placeholder assets added (2026-12-20)
+
+`challenge/day-09/cv-website/images/profile.png` (512x512, 3.7 KB) — neutral
+avatar silhouette, generated locally (no external asset).
+`images/favicon.png` (64x64, 504 B) — "M" monogram.
+
+Both are PLACEHOLDERS. Replace `profile.png` with a real photo before
+submitting (same filename keeps the markup unchanged). `favicon.png` can stay.
+
+Approved copy for the placeholders in index.html:
+- Tagline (line 16): "Software developer in training — building for the web,
+  one page at a time."
+- Meta description (line 8): "Portfolio of Mfon-Obong Umoh, a front-end
+  developer in training. Projects in semantic HTML, CSS layout and JavaScript,
+  built through the CodeCamp challenge."
