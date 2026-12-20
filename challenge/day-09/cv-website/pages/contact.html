@@ -37,9 +37,29 @@
               <option value="agrotech">AgroTech</option>
               <option value="automation">AI Automations & Integration</option>
             </select>
-            <></>
-            <input type="checkbox" >
+            <div>
+              <p>Reason for reaching out</p>
+              <label for="collaboration">Collaboration</label>
+              <input type="checkbox" id="collaboration" name="collaboration" value="collaboration">
+              <label for="hiring">Hiring</label>
+              <input type="checkbox" id="hiring" name="hiring" value="hiring">
+            </div>
           </fieldset>
+          <fieldset>
+            <legend>Contact person</legend>
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="John Doe" required>
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option value="owner">Owner</option>
+              <option value="HR">HR</option>
+            </select>
+            <label for="phone-number">Phone Number</label>
+            <input type="number" id="phone-number" name="phone-number"  placeholder="07030000000">
+          </fieldset>
+          <label for="message">Additional message</label>
+          <textarea id="message" cols="40" rows="10" name="message" placeholder="Expand on your idea or any other information you want to share."></textarea>
+          <button type="submit">Submit</button>
         </form>
       </div>
     </section>
