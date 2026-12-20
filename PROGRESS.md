@@ -150,3 +150,11 @@ Approved copy for the placeholders in index.html:
 - Meta description (line 8): "Portfolio of Mfon-Obong Umoh, a front-end
   developer in training. Projects in semantic HTML, CSS layout and JavaScript,
   built through the CodeCamp challenge."
+
+## Video placeholder (2026-12-20)
+
+`images/video-poster.png` (1280x720, 6.5 KB) — play-button poster frame for a
+`<video>` element with NO source yet (placeholder player, learner's choice).
+BEFORE SUBMITTING: the media requirement needs a real source — either record a
+~20 s clip into `media/` and add a `<source>`, or swap to a YouTube embed.
+A `<video>` with no source is structurally valid but has no media to grade.
