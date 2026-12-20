@@ -158,3 +158,23 @@ Approved copy for the placeholders in index.html:
 BEFORE SUBMITTING: the media requirement needs a real source — either record a
 ~20 s clip into `media/` and add a `<source>`, or swap to a YouTube embed.
 A `<video>` with no source is structurally valid but has no media to grade.
+
+## Graded checkpoint (2026-12-20, commit 86f172c) — 79/100
+
+Semantics 17/20 | Text 13/15 | Paths 11/15 | Form 10/15 | Media 6/10 |
+Table 10/10 | Metadata 3/5 | Repo 9/10
+
+Blocking defects found:
+- pages/contact.html:31 `<label for"companyname">` — missing `=`, label not
+  associated (likely a W3C error).
+- pages/contact.html:58 phone input uses `type="number"` — should be `type="tel"`.
+- pages/contact.html — only ONE `required` field (fullname).
+- pages/contact.html — no mailto:, no external link with target="_blank".
+- pages/education.html:8 description typo "developer i training".
+- index.html — `<video>` has no `<source>`, so no actual media.
+- Checkbox group uses `<p>` instead of `<fieldset><legend>`.
+- "Education & Experience" should be `Education &amp; Experience`.
+
+Recoverable to ~93 without new content (see fix order in the session message).
+W3C validator was rate-limited (429/502); last confirmed run was 0 messages on
+index.html at commit 9e87ee5. Re-run before submission.
