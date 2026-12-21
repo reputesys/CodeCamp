@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!--
+  PATTERN: Creative agency / studio site
+  Study these decisions:
+  - Case studies are <article>: each one stands alone and could be shared.
+  - Each case study has its own <header> (title + client + year) and <footer>
+    (the link to the full story), so the card is a complete unit.
+  - The process is an <ol> because the steps happen in order.
+  - A result like "conversion up 38%" is data, so it is in a <dl>, not a <p>.
+  - The team uses <figure>/<figcaption> - a portrait with a name.
+  - The final CTA is a <section> with a heading, not a bare div.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Kite | Brand and Product Design</title>
+  <meta name="description" content="Studio Kite is a design studio building brands and digital products for education and fintech companies.">
+  <link rel="icon" href="images/favicon.png">
+</head>
+<body>
+  <a href="#main">Skip to content</a>
+
+  <header>
+    <p><a href="index.html">Studio Kite</a></p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="studio.html">Studio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section>
+      <h1>We design products people finish using</h1>
+      <p>A four-person studio working with education and fintech teams on
+        brand, interface and design systems.</p>
+      <p><a href="contact.html">Start a conversation</a></p>
+    </section>
+
+    <section>
+      <h2>Selected work</h2>
+
+      <article>
+        <header>
+          <h3><a href="work/kolibri.html">Kolibri: a learning app for offline schools</a></h3>
+          <p>Client: Kolibri &middot; <time datetime="2026">2026</time></p>
+        </header>
+        <img src="images/work/kolibri.jpg" width="800" height="500"
+             alt="Kolibri lesson screen shown on a tablet" loading="lazy">
+        <p>Rebuilt the lesson flow so a student can finish a module on a 2G
+          connection without losing progress.</p>
+        <footer>
+          <a href="work/kolibri.html">Read the case study</a>
+        </footer>
+      </article>
+
+      <article>
+        <header>
+          <h3><a href="work/paylane.html">Paylane: checkout that converts on mobile</a></h3>
+          <p>Client: Paylane &middot; <time datetime="2025">2025</time></p>
+        </header>
+        <img src="images/work/paylane.jpg" width="800" height="500"
+             alt="Paylane checkout screen with a single payment button"
+             loading="lazy">
+        <p>Reduced a nine-step checkout to three, with a single primary action
+          on every screen.</p>
+        <footer>
+          <a href="work/paylane.html">Read the case study</a>
+        </footer>
+      </article>
+    </section>
+
+    <section>
+      <h2>How we work</h2>
+      <ol>
+        <li><strong>Understand.</strong> We read your data and talk to your users.</li>
+        <li><strong>Frame.</strong> We agree the one problem worth solving first.</li>
+        <li><strong>Design.</strong> We prototype in the browser, not in a deck.</li>
+        <li><strong>Ship and measure.</strong> We stay until the numbers move.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <dl>
+        <dt>Average checkout completion lift</dt>
+        <dd>38%</dd>
+        <dt>Projects delivered since 2019</dt>
+        <dd>27</dd>
+        <dt>Clients who return for a second project</dt>
+        <dd>7 in 10</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>The studio</h2>
+      <figure>
+        <img src="images/team/ada.jpg" width="300" height="300"
+             alt="Portrait of Ada Nwosu">
+        <figcaption>Ada Nwosu, Design Lead</figcaption>
+      </figure>
+      <figure>
+        <img src="images/team/tunde.jpg" width="300" height="300"
+             alt="Portrait of Tunde Bello">
+        <figcaption>Tunde Bello, Front-End Engineer</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>What clients say</h2>
+      <figure>
+        <blockquote>
+          <p>They shipped in six weeks what our last agency planned for six
+            months.</p>
+        </blockquote>
+        <figcaption>Ifeoma A., Head of Product, Paylane</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Have a project in mind?</h2>
+      <p>Tell us the problem. We will reply within two working days.</p>
+      <form action="/enquiries" method="post">
+        <fieldset>
+          <legend>Project enquiry</legend>
+          <label for="agency-name">Your name</label>
+          <input type="text" id="agency-name" name="name"
+                 autocomplete="name" required>
+          <label for="agency-email">Email</label>
+          <input type="email" id="agency-email" name="email"
+                 autocomplete="email" required>
+          <label for="agency-brief">What are you building?</label>
+          <textarea id="agency-brief" name="brief" rows="5" required></textarea>
+          <button type="submit">Send enquiry</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Studio Kite.</p>
+    <address>
+      <a href="mailto:studio@studiokite.example">studio@studiokite.example</a><br>
+      <a href="tel:+2348098765432">+234&nbsp;809&nbsp;876&nbsp;5432</a>
+    </address>
+    <nav aria-label="Social">
+      <h2>Elsewhere</h2>
+      <ul>
+        <li><a href="https://github.com/" target="_blank"
+          rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank"
+          rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

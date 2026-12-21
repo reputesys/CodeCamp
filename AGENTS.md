@@ -79,3 +79,13 @@ Never jump straight to 4 or 5.
   single next action. Under 10 lines.
 - Check `git status`: either clean and pushed, or say exactly what is uncommitted.
 - Stop. Do not start a new concept.
+
+## Reference material (not my solutions)
+
+`docs/html/` holds reference specimens: `guide.md` (the professional rules) and
+`patterns/*.html` (one complete page per common project type). These are study
+material the tutor may author in full, so I can read the decisions and compare
+them with my own work.
+
+The boundary still holds: **the code I submit stays mine.** Specimens are for
+reading and arguing with, not for pasting into an assignment.

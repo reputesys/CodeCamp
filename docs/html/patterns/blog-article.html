@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!--
+  PATTERN: Professional blog article
+  Study these decisions:
+  - The whole post is ONE <article>: self-contained, syndicatable.
+  - The post's own <header> holds the h1, the byline and the date.
+  - <time datetime="..."> carries a machine-readable date; the text is for humans.
+  - The table of contents is a <nav> with aria-label, because it navigates.
+  - A quotation is <blockquote> + <cite>; the source is linked inside <footer>.
+  - Comments are each an <article> - they are self-contained units.
+  - "Related posts" is an <aside>: tangential, not required to understand the post.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Semantic HTML Still Matters in 2026 | The Interface Notes</title>
+  <meta name="description" content="Semantic markup is not decoration. It is the contract between your content and every browser, crawler and screen reader that reads it.">
+  <link rel="icon" href="../images/favicon.png">
+</head>
+<body>
+  <a href="#main">Skip to content</a>
+
+  <header>
+    <p><a href="../index.html">The Interface Notes</a></p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../archive.html">Archive</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header>
+        <h1>Why semantic HTML still matters in 2026</h1>
+        <p>
+          By <a href="../authors/mfon.html" rel="author">Mfon-Obong Umoh</a> on
+          <time datetime="2026-12-20">20 December 2026</time>
+        </p>
+        <p>Reading time: <time datetime="PT7M">7 minutes</time></p>
+      </header>
+
+      <nav aria-label="Table of contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#problem">The problem with divs</a></li>
+          <li><a href="#landmarks">Landmarks are free structure</a></li>
+          <li><a href="#cost">What it costs to get wrong</a></li>
+        </ol>
+      </nav>
+
+      <p>Every element you choose is a claim about what the content is. A
+        <code>&lt;div&gt;</code> claims nothing, and the browser, the crawler and
+        the screen reader all have to guess.</p>
+
+      <figure>
+        <img src="../images/landmarks.png" width="1200" height="630"
+             alt="Diagram of a page split into header, nav, main and footer regions"
+             loading="lazy">
+        <figcaption>The four landmarks every page needs.</figcaption>
+      </figure>
+
+      <section id="problem">
+        <h2>The problem with divs</h2>
+        <p>A page built entirely from <code>&lt;div&gt;</code> elements renders
+          correctly and is still unusable to a keyboard user, because nothing in
+          it is focusable and nothing is announced.</p>
+        <p>Semantic elements fix this for free:</p>
+        <ul>
+          <li><code>&lt;button&gt;</code> is focusable and responds to Enter and
+            Space</li>
+          <li><code>&lt;nav&gt;</code> is announced as a navigation region</li>
+          <li><code>&lt;h2&gt;</code> appears in the document outline</li>
+        </ul>
+      </section>
+
+      <section id="landmarks">
+        <h2>Landmarks are free structure</h2>
+        <p>Four elements give assistive technology a map of the page:</p>
+        <ol>
+          <li><code>&lt;header&gt;</code> - identity and navigation</li>
+          <li><code>&lt;nav&gt;</code> - major link groups</li>
+          <li><code>&lt;main&gt;</code> - the primary content, exactly once</li>
+          <li><code>&lt;footer&gt;</code> - closing information</li>
+        </ol>
+
+        <blockquote cite="https://www.w3.org/WAI/tutorials/page-structure/">
+          <p>Page structure is the foundation of web accessibility. Without it,
+            assistive technology users cannot navigate efficiently.</p>
+          <footer>
+            <cite><a href="https://www.w3.org/WAI/tutorials/page-structure/"
+              target="_blank" rel="noopener noreferrer">W3C Web Accessibility
+              Tutorials</a></cite>
+          </footer>
+        </blockquote>
+      </section>
+
+      <section id="cost">
+        <h2>What it costs to get wrong</h2>
+        <p>Three audiences read your markup, and each one pays for a mistake:</p>
+        <table>
+          <caption>Who is affected by unsemantic markup</caption>
+          <thead>
+            <tr>
+              <th scope="col">Audience</th>
+              <th scope="col">What breaks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Screen readers</th>
+              <td>No landmarks, no headings, no way to skip navigation</td>
+            </tr>
+            <tr>
+              <th scope="row">Search engines</th>
+              <td>Weaker signals about what the page is about</td>
+            </tr>
+            <tr>
+              <th scope="row">Maintainers</th>
+              <td>Nothing is where its name says it is</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer>
+        <h2>Tags</h2>
+        <ul>
+          <li><a href="../tags/html.html" rel="tag">HTML</a></li>
+          <li><a href="../tags/accessibility.html" rel="tag">Accessibility</a></li>
+        </ul>
+      </footer>
+    </article>
+
+    <aside aria-labelledby="related-heading">
+      <h2 id="related-heading">Related posts</h2>
+      <ul>
+        <li><a href="form-labels.html">Labels are not placeholders</a></li>
+        <li><a href="heading-order.html">Heading order is navigation</a></li>
+      </ul>
+    </aside>
+
+    <section aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Comments</h2>
+      <!-- Each comment stands alone, so each is an <article>. -->
+      <article>
+        <h3>Ada O.</h3>
+        <p><time datetime="2026-12-20T14:05">20 Dec 2026, 14:05</time></p>
+        <p>The landmark summary is the clearest I have read. Thank you.</p>
+      </article>
+      <article>
+        <h3>Sam K.</h3>
+        <p><time datetime="2026-12-20T16:40">20 Dec 2026, 16:40</time></p>
+        <p>Do you have a follow-up on ARIA when native elements are not enough?</p>
+      </article>
+
+      <form action="/comments" method="post">
+        <fieldset>
+          <legend>Leave a comment</legend>
+          <label for="comment-name">Name</label>
+          <input type="text" id="comment-name" name="name"
+                 autocomplete="name" required>
+          <label for="comment-body">Comment</label>
+          <textarea id="comment-body" name="body" rows="5" required></textarea>
+          <button type="submit">Post comment</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 The Interface Notes.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="../feed.xml">RSS feed</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

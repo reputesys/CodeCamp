@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!--
+  PATTERN: School website
+  Study these decisions:
+  - Admissions steps are an <ol>: order matters, so it is an ordered list.
+  - Key dates are a <table> with <time> in the cells - dates are data.
+  - Each news item is an <article> with its own <header> and <time>.
+  - Staff cards are <figure> + <figcaption>: a portrait with a caption.
+  - FAQs use <details>/<summary>: a disclosure widget with no JavaScript.
+  - The map is an <iframe> WITH a title, because a frame needs an accessible name.
+  - The school's address is in <address>, and it is the only address on the page.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenfield College | Secondary School in Uyo</title>
+  <meta name="description" content="Greenfield College is a co-educational secondary school in Uyo. Admissions, programmes, term dates and contact details.">
+  <link rel="icon" href="images/favicon.png">
+</head>
+<body>
+  <a href="#main">Skip to content</a>
+
+  <header>
+    <p><a href="index.html"><img src="images/crest.svg" width="48" height="48"
+      alt="Greenfield College crest"></a></p>
+    <p><a href="index.html">Greenfield College</a></p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li>
+          <a href="admissions.html">Admissions</a>
+          <ul>
+            <li><a href="admissions/requirements.html">Requirements</a></li>
+            <li><a href="admissions/fees.html">Fees</a></li>
+            <li><a href="admissions/apply.html">Apply</a></li>
+          </ul>
+        </li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section>
+      <h1>Greenfield College</h1>
+      <p>A co-educational secondary school in Uyo, preparing students for
+        national examinations and for university.</p>
+      <p><a href="admissions/apply.html">Apply for admission</a></p>
+      <img src="images/campus.jpg" width="1200" height="600"
+           alt="Students walking across the Greenfield College quadrangle">
+    </section>
+
+    <section>
+      <h2>Admissions in four steps</h2>
+      <ol>
+        <li>Submit the online application form.</li>
+        <li>Attend the entrance assessment.</li>
+        <li>Meet with the head of year.</li>
+        <li>Accept the offer and pay the first term fee.</li>
+      </ol>
+      <p>Applications for the 2027 session close on
+        <time datetime="2027-03-31">31 March 2027</time>.</p>
+    </section>
+
+    <section>
+      <h2>Key dates</h2>
+      <table>
+        <caption>2026/2027 academic calendar</caption>
+        <thead>
+          <tr>
+            <th scope="col">Term</th>
+            <th scope="col">Resumes</th>
+            <th scope="col">Ends</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">First term</th>
+            <td><time datetime="2026-09-14">14 Sep 2026</time></td>
+            <td><time datetime="2026-12-11">11 Dec 2026</time></td>
+          </tr>
+          <tr>
+            <th scope="row">Second term</th>
+            <td><time datetime="2027-01-11">11 Jan 2027</time></td>
+            <td><time datetime="2027-03-26">26 Mar 2027</time></td>
+          </tr>
+          <tr>
+            <th scope="row">Third term</th>
+            <td><time datetime="2027-04-19">19 Apr 2027</time></td>
+            <td><time datetime="2027-07-16">16 Jul 2027</time></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Programmes</h2>
+      <article>
+        <h3>Junior secondary</h3>
+        <p>JSS1 to JSS3, following the national curriculum with added computing
+          and French.</p>
+      </article>
+      <article>
+        <h3>Senior secondary</h3>
+        <p>Science, Commercial and Arts streams, preparing students for WAEC,
+          NECO and UTME.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Latest news</h2>
+      <article>
+        <header>
+          <h3><a href="news/science-fair-2026.html">Science fair winners announced</a></h3>
+          <p><time datetime="2026-12-18">18 December 2026</time></p>
+        </header>
+        <p>Three students will represent the school at the state science fair in
+          January.</p>
+      </article>
+      <article>
+        <header>
+          <h3><a href="news/library-reopening.html">Library reopens after renovation</a></h3>
+          <p><time datetime="2026-12-02">2 December 2026</time></p>
+        </header>
+        <p>The library now holds 12,000 titles and a dedicated study room.</p>
+      </article>
+      <p><a href="news.html">Read all news</a></p>
+    </section>
+
+    <section>
+      <h2>Our staff</h2>
+      <figure>
+        <img src="images/staff/principal.jpg" width="300" height="300"
+             alt="Portrait of Dr. Ada Okon">
+        <figcaption>Dr. Ada Okon, Principal</figcaption>
+      </figure>
+      <figure>
+        <img src="images/staff/vice-principal.jpg" width="300" height="300"
+             alt="Portrait of Mr. Samuel Etim">
+        <figcaption>Mr. Samuel Etim, Vice Principal (Academics)</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Do you offer boarding?</summary>
+        <p>Yes. Boarding is available for JSS2 and above, with separate hostels
+          for boys and girls.</p>
+      </details>
+      <details>
+        <summary>What documents do I need to apply?</summary>
+        <p>Your child's birth certificate, the last two school reports, and a
+          passport photograph.</p>
+      </details>
+      <details>
+        <summary>Is there a school bus?</summary>
+        <p>Yes, covering Uyo and the surrounding local government areas.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Visit us</h2>
+      <address>
+        Greenfield College<br>
+        14 Ikot Ekpene Road, Uyo<br>
+        Akwa Ibom State<br>
+        <a href="tel:+2348012345678">+234&nbsp;801&nbsp;234&nbsp;5678</a><br>
+        <a href="mailto:admissions@greenfield.example">admissions@greenfield.example</a>
+      </address>
+      <iframe
+        src="https://www.openstreetmap.org/export/embed.html?bbox=7.9,5.0,8.0,5.1"
+        title="Map showing Greenfield College on Ikot Ekpene Road, Uyo"
+        width="600" height="400" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Greenfield College.</p>
+
+    <nav aria-label="Admissions">
+      <h2>Admissions</h2>
+      <ul>
+        <li><a href="admissions/requirements.html">Requirements</a></li>
+        <li><a href="admissions/fees.html">Fees</a></li>
+        <li><a href="admissions/apply.html">Apply</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="School">
+      <h2>School</h2>
+      <ul>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

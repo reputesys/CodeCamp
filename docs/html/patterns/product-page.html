@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!--
+  PATTERN: E-commerce product page
+  Study these decisions:
+  - Breadcrumbs are a <nav> containing an <ol>: they are navigation AND ordered.
+  - The product is one <article>. Its own <header> holds the h1 and the price.
+  - A discounted price is <del> (old) + <ins> (new) - that is literally what
+    those elements mean.
+  - The "add to cart" form has a <fieldset> per decision (size, quantity) so each
+    group has a <legend> question.
+  - Specifications are a <table>, because they are name/value pairs across items.
+  - Each review is an <article> with its own <header> and <time>.
+  - "You may also like" is an <aside>: tangential to this product.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Field Notebook | Paperline</title>
+  <meta name="description" content="A5 canvas-bound field notebook with 160 pages of 100gsm paper, lay-flat binding and a ribbon marker.">
+  <link rel="icon" href="../images/favicon.png">
+</head>
+<body>
+  <a href="#main">Skip to content</a>
+
+  <header>
+    <p><a href="../index.html">Paperline</a></p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../notebooks.html">Notebooks</a></li>
+        <li><a href="../pens.html">Pens</a></li>
+        <li><a href="../gifts.html">Gifts</a></li>
+      </ul>
+    </nav>
+    <form action="../search.html" method="get" role="search">
+      <label for="site-search">Search products</label>
+      <input type="search" id="site-search" name="q">
+      <button type="submit">Search</button>
+    </form>
+    <p><a href="../cart.html">Cart (2)</a></p>
+  </header>
+
+  <main id="main">
+    <nav aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../notebooks.html">Notebooks</a></li>
+        <li><a href="../notebooks/a5.html" aria-current="page">Canvas Field Notebook</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <header>
+        <h1>Canvas Field Notebook</h1>
+        <p>
+          <del datetime="2026-12-01">12,000</del>
+          <ins datetime="2026-12-01">9,500</ins>
+          <small>Save 21% until 31 December</small>
+        </p>
+      </header>
+
+      <figure>
+        <img src="../images/notebook-front.jpg" width="800" height="800"
+             alt="Canvas Field Notebook with a green cover and elastic closure">
+        <figcaption>A5, 160 pages, 100gsm paper.</figcaption>
+      </figure>
+
+      <p>Built for field notes: lay-flat binding, a ribbon marker, and paper
+        heavy enough that fountain ink does not bleed through.</p>
+
+      <form action="/cart/add" method="post">
+        <input type="hidden" name="product-id" value="CFN-A5">
+
+        <fieldset>
+          <legend>Cover colour</legend>
+          <label>
+            <input type="radio" name="colour" value="green" checked>
+            Forest green
+          </label>
+          <label>
+            <input type="radio" name="colour" value="sand">
+            Sand
+          </label>
+          <label>
+            <input type="radio" name="colour" value="black">
+            Black
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ruling</legend>
+          <label for="ruling">Choose a page style</label>
+          <select id="ruling" name="ruling">
+            <option value="lined">Lined</option>
+            <option value="dotted">Dotted</option>
+            <option value="blank">Blank</option>
+          </select>
+        </fieldset>
+
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity"
+               min="1" max="10" value="1" required>
+
+        <button type="submit">Add to cart</button>
+      </form>
+
+      <details>
+        <summary>Shipping and returns</summary>
+        <p>Dispatched within one working day. Free delivery over 25,000.
+          Returns accepted within 30 days, unused.</p>
+      </details>
+
+      <section>
+        <h2>Specifications</h2>
+        <table>
+          <caption>Canvas Field Notebook specifications</caption>
+          <thead>
+            <tr>
+              <th scope="col">Property</th>
+              <th scope="col">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Size</th>
+              <td>A5 (148 x 210 mm)</td>
+            </tr>
+            <tr>
+              <th scope="row">Pages</th>
+              <td>160</td>
+            </tr>
+            <tr>
+              <th scope="row">Paper weight</th>
+              <td>100 gsm</td>
+            </tr>
+            <tr>
+              <th scope="row">Binding</th>
+              <td>Lay-flat, canvas cover</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Reviews</h2>
+        <p>4.6 out of 5, from 38 reviews.</p>
+
+        <article>
+          <header>
+            <h3>Survives a rainy field trip</h3>
+            <p><time datetime="2026-11-28">28 November 2026</time></p>
+          </header>
+          <p>The cover took a soaking and the pages inside stayed dry. Ink does
+            not ghost through.</p>
+        </article>
+
+        <article>
+          <header>
+            <h3>Great paper, slightly stiff spine</h3>
+            <p><time datetime="2026-11-14">14 November 2026</time></p>
+          </header>
+          <p>Lovely to write on. The spine needs a week of use before it lies
+            completely flat.</p>
+        </article>
+
+        <form action="/reviews" method="post">
+          <fieldset>
+            <legend>Write a review</legend>
+            <label for="review-rating">Rating</label>
+            <select id="review-rating" name="rating" required>
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Good</option>
+              <option value="3">3 - Average</option>
+              <option value="2">2 - Poor</option>
+              <option value="1">1 - Bad</option>
+            </select>
+            <label for="review-text">Your review</label>
+            <textarea id="review-text" name="body" rows="5" required></textarea>
+            <button type="submit">Publish review</button>
+          </fieldset>
+        </form>
+      </section>
+    </article>
+
+    <aside aria-labelledby="also-heading">
+      <h2 id="also-heading">You may also like</h2>
+      <ul>
+        <li><a href="pen-case.html">Canvas pen case</a></li>
+        <li><a href="refill-pack.html">Notebook refill pack</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Paperline.</p>
+    <nav aria-label="Help">
+      <h2>Help</h2>
+      <ul>
+        <li><a href="../shipping.html">Shipping</a></li>
+        <li><a href="../returns.html">Returns</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

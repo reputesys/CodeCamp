@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!--
+  PATTERN: Business / company website (multi-section marketing page)
+  Study these decisions:
+  - The logo links home and is NOT the h1. The h1 is the page's subject.
+  - Services are nested <ul> inside the nav, not <div>s with click handlers.
+  - Each service is an <article>: a self-contained block that could be reused.
+  - Numbers use <dl> (term/definition), which is what a stat actually is.
+  - Pricing is a real <table> because it is tabular data, with <caption> and
+    scope on every header.
+  - The contact form groups fields in <fieldset> and labels every control.
+  - The footer has its own <nav> per column, each labelled.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northwind Studio | Brand and Web Design for Schools</title>
+  <meta name="description" content="Northwind Studio designs and builds websites for schools and education businesses. Semantic, accessible, fast.">
+  <meta property="og:title" content="Northwind Studio">
+  <meta property="og:description" content="Web design for schools and education businesses.">
+  <link rel="icon" href="images/favicon.png">
+</head>
+<body>
+  <a href="#main">Skip to content</a>
+
+  <header>
+    <p><a href="index.html"><img src="images/logo.svg" width="120" height="32"
+      alt="Northwind Studio home"></a></p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li>
+          <a href="services.html">Services</a>
+          <ul>
+            <li><a href="services/web-design.html">Web design</a></li>
+            <li><a href="services/branding.html">Branding</a></li>
+            <li><a href="services/accessibility.html">Accessibility audits</a></li>
+          </ul>
+        </li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <p><a href="contact.html">Get a quote</a></p>
+  </header>
+
+  <main id="main">
+    <section>
+      <h1>Websites for schools that parents can actually use</h1>
+      <p>We design and build sites for schools and education businesses:
+        accessible, fast, and easy for staff to update.</p>
+      <p><a href="contact.html">Start a project</a></p>
+      <img src="images/hero-school.jpg" width="1200" height="600"
+           alt="A parent reading a school website on a phone" loading="eager">
+    </section>
+
+    <section>
+      <h2>What we do</h2>
+
+      <article>
+        <h3>Website design</h3>
+        <p>Content-first design built on a real design system, not a template.</p>
+        <ul>
+          <li>Information architecture</li>
+          <li>Responsive layouts from 320px up</li>
+          <li>Semantic, accessible markup</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Brand identity</h3>
+        <p>Logo, colour, type and tone, delivered as a usable brand guide.</p>
+      </article>
+
+      <article>
+        <h3>Accessibility audits</h3>
+        <p>WCAG 2.2 AA review with a prioritised, plain-English fix list.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>By the numbers</h2>
+      <dl>
+        <dt>Schools served</dt>
+        <dd>42</dd>
+        <dt>Average Lighthouse accessibility score</dt>
+        <dd>98</dd>
+        <dt>Years in practice</dt>
+        <dd>9</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>What clients say</h2>
+      <figure>
+        <blockquote>
+          <p>Parents finally find the admissions page. Enquiries doubled in one
+            term.</p>
+        </blockquote>
+        <figcaption>Ada Okon, Head of Admissions, Greenfield College</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Pricing</h2>
+      <table>
+        <caption>Project packages</caption>
+        <thead>
+          <tr>
+            <th scope="col">Package</th>
+            <th scope="col">Best for</th>
+            <th scope="col">From</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Starter</th>
+            <td>One-page school profile</td>
+            <td>350,000</td>
+          </tr>
+          <tr>
+            <th scope="row">Standard</th>
+            <td>Full site with admissions and news</td>
+            <td>900,000</td>
+          </tr>
+          <tr>
+            <th scope="row">Custom</th>
+            <td>Multi-campus with a parent portal</td>
+            <td>Quoted</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><small>Prices exclude VAT. Payment in two instalments.</small></p>
+    </section>
+
+    <section>
+      <h2>Contact us</h2>
+      <form action="/enquiries" method="post">
+        <fieldset>
+          <legend>Your details</legend>
+
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+
+          <label for="email">Work email</label>
+          <input type="email" id="email" name="email"
+                 autocomplete="email" required>
+
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+
+          <label for="school">School or organisation</label>
+          <input type="text" id="school" name="school"
+                 autocomplete="organization">
+        </fieldset>
+
+        <fieldset>
+          <legend>What do you need?</legend>
+          <label>
+            <input type="radio" name="need" value="new-site" checked>
+            A new website
+          </label>
+          <label>
+            <input type="radio" name="need" value="redesign">
+            A redesign
+          </label>
+          <label>
+            <input type="radio" name="need" value="audit">
+            An accessibility audit
+          </label>
+        </fieldset>
+
+        <label for="brief">Project brief</label>
+        <textarea id="brief" name="brief" rows="6"
+                  aria-describedby="brief-hint"></textarea>
+        <p id="brief-hint">A paragraph is enough. We will ask follow-up
+          questions on a call.</p>
+
+        <button type="submit">Send enquiry</button>
+      </form>
+
+      <address>
+        Northwind Studio<br>
+        12 Marina Road, Lagos<br>
+        <a href="tel:+2348012345678">+234&nbsp;801&nbsp;234&nbsp;5678</a><br>
+        <a href="mailto:hello@northwind.example">hello@northwind.example</a>
+      </address>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Northwind Studio.</p>
+
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      <ul>
+        <li><a href="services/web-design.html">Web design</a></li>
+        <li><a href="services/branding.html">Branding</a></li>
+        <li><a href="services/accessibility.html">Accessibility audits</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Legal">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

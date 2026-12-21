@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--
+  PATTERN: Admin dashboard / application shell
+  Study these decisions:
+  - The shell is a plain <div>: it exists to hold a layout, and nothing more.
+  - The sidebar is a <nav>, NOT an <aside>. It is the primary navigation, so it
+    is not "tangential" content - and it must sit OUTSIDE <main>.
+  - <main> holds only the page's content. The shell (nav + header) is around it.
+  - Filters are a <form> with method="get", because filtering is a query, and the
+    URL should be shareable and bookmarkable.
+  - Summary numbers are a <dl>: each number has a name.
+  - The data grid is a real <table> with <caption>, scope on every header, and a
+    <tfoot> total. It is data, not a grid of divs.
+  - The activity feed is an <ol>: newest first, so order carries meaning.
+  - <dialog> gives you a modal with correct focus behaviour and Escape handling,
+    with no JavaScript framework needed for the semantics.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders | Northwind Admin</title>
+  <meta name="description" content="Order overview for Northwind Admin.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon.png">
+</head>
+<body>
+  <a href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <p><a href="index.html">Northwind Admin</a></p>
+
+      <form action="search.html" method="get" role="search">
+        <label for="admin-search">Search orders, customers, products</label>
+        <input type="search" id="admin-search" name="q">
+        <button type="submit">Search</button>
+      </form>
+
+      <details>
+        <summary>Signed in as Ada Okon</summary>
+        <ul>
+          <li><a href="profile.html">Your profile</a></li>
+          <li><a href="settings.html">Settings</a></li>
+          <li>
+            <form action="logout" method="post">
+              <button type="submit">Sign out</button>
+            </form>
+          </li>
+        </ul>
+      </details>
+    </header>
+
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="orders.html" aria-current="page">Orders</a></li>
+        <li><a href="customers.html">Customers</a></li>
+        <li>
+          <a href="products.html">Products</a>
+          <ul>
+            <li><a href="products/catalogue.html">Catalogue</a></li>
+            <li><a href="products/stock.html">Stock levels</a></li>
+          </ul>
+        </li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <h1>Orders</h1>
+
+      <section>
+        <h2>Filter</h2>
+        <form action="orders.html" method="get">
+          <fieldset>
+            <legend>Narrow the list</legend>
+
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="">All statuses</option>
+              <option value="paid" selected>Paid</option>
+              <option value="shipped">Shipped</option>
+              <option value="refunded">Refunded</option>
+            </select>
+
+            <label for="from-date">From</label>
+            <input type="date" id="from-date" name="from" value="2026-12-01">
+
+            <label for="to-date">To</label>
+            <input type="date" id="to-date" name="to" value="2026-12-20">
+
+            <label for="customer">Customer email</label>
+            <input type="email" id="customer" name="customer">
+
+            <button type="submit">Apply filters</button>
+            <a href="orders.html">Clear filters</a>
+          </fieldset>
+        </form>
+      </section>
+
+      <section>
+        <h2>Summary</h2>
+        <dl>
+          <dt>Orders</dt>
+          <dd>128</dd>
+          <dt>Revenue</dt>
+          <dd>4,820,000</dd>
+          <dt>Average order value</dt>
+          <dd>37,656</dd>
+          <dt>Refund rate</dt>
+          <dd>1.4%</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Orders, 1-20 December 2026</h2>
+
+        <!-- The div is a horizontal-scroll container on small screens. It has no
+             meaning of its own, which is exactly what a div is for. -->
+        <div class="table-scroll">
+          <table>
+            <caption>Paid orders, 1-20 December 2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Order</th>
+                <th scope="col">Date</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Status</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="orders/NW-1042.html">NW-1042</a></th>
+                <td><time datetime="2026-12-20">20 Dec</time></td>
+                <td>Ada Okon</td>
+                <td>Paid</td>
+                <td>42,000</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="orders/NW-1041.html">NW-1041</a></th>
+                <td><time datetime="2026-12-19">19 Dec</time></td>
+                <td>Tunde Bello</td>
+                <td>Shipped</td>
+                <td>18,500</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="orders/NW-1040.html">NW-1040</a></th>
+                <td><time datetime="2026-12-19">19 Dec</time></td>
+                <td>Ifeoma Adeyemi</td>
+                <td>Paid</td>
+                <td>9,500</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total (3 shown)</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>70,000</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <nav aria-label="Pagination">
+          <ul>
+            <li><a href="orders.html?page=1" aria-current="page">1</a></li>
+            <li><a href="orders.html?page=2">2</a></li>
+            <li><a href="orders.html?page=3">3</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section>
+        <h2>Recent activity</h2>
+        <ol reversed>
+          <li>
+            <time datetime="2026-12-20T15:42">20 Dec, 15:42</time> -
+            Order NW-1042 marked paid.
+          </li>
+          <li>
+            <time datetime="2026-12-20T11:08">20 Dec, 11:08</time> -
+            Order NW-1039 refunded by Ada Okon.
+          </li>
+          <li>
+            <time datetime="2026-12-19T18:20">19 Dec, 18:20</time> -
+            Stock updated for Canvas Field Notebook.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <aside aria-labelledby="notices-heading">
+      <h2 id="notices-heading">Notices</h2>
+      <ul>
+        <li>3 orders need a shipping label.</li>
+        <li>2 products are below their reorder point.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Northwind. Internal use only.</p>
+  </footer>
+</body>
+</html>

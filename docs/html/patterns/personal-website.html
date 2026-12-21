@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  PATTERN: Personal website (one page, multi-section)
+  Study these decisions:
+  - One <h1>, and it is the person's name, not the site title.
+  - The nav is a <ul> of links, marked with aria-current on the active page.
+  - Each region is a <section> WITH a heading. No heading -> no section.
+  - The portrait is a <figure> because it has a caption.
+  - Contact details use <address>, which is only for THIS document's author.
+  - Image paths are illustrative; swap them for your own files.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mfon-Obong Umoh | Front-End Developer</title>
+  <meta name="description" content="Portfolio of Mfon-Obong Umoh, a front-end developer in training building accessible, semantic websites.">
+  <meta name="theme-color" content="#1e293b">
+  <link rel="icon" href="images/favicon.png">
+</head>
+<body>
+  <a href="#main">Skip to content</a>
+
+  <header>
+    <p><a href="index.html">Mfon-Obong Umoh</a></p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Mfon-Obong Umoh</h1>
+    <p>Front-end developer in training. I build accessible interfaces with
+      semantic HTML and CSS layout.</p>
+
+    <section>
+      <h2>About</h2>
+      <figure>
+        <img src="images/profile.png" width="512" height="512"
+             alt="Mfon-Obong Umoh">
+        <figcaption>Mfon-Obong Umoh, 2026</figcaption>
+      </figure>
+      <p>I am working through a structured front-end programme covering HTML,
+        CSS and JavaScript, and I publish every project I finish.</p>
+      <p>My focus is layout: Flexbox, CSS Grid, and interfaces that hold up at
+        320px wide as well as 1440px.</p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML
+          <ul>
+            <li>Semantic structure and landmarks</li>
+            <li>Forms and validation</li>
+            <li>Tables and tabular data</li>
+          </ul>
+        </li>
+        <li>CSS (in progress)</li>
+        <li>Git and GitHub</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Selected work</h2>
+      <!-- Each project is self-contained, so <article> is correct here. -->
+      <article>
+        <h3><a href="projects/learning-platform.html">Adaptive learning platform</a></h3>
+        <p>An offline-first platform for secondary and early-university
+          students. Built with semantic HTML and a component-driven CSS system.</p>
+        <p><time datetime="2026-11">November 2026</time></p>
+      </article>
+      <article>
+        <h3><a href="projects/visibility-system.html">Learning visibility system</a></h3>
+        <p>Concept-level progress tracking for schools and parents.</p>
+        <p><time datetime="2026-10">October 2026</time></p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Open to junior front-end roles and collaborations.</p>
+      <address>
+        Email: <a href="mailto:hello@example.com">hello@example.com</a><br>
+        GitHub: <a href="https://github.com/reputesys" target="_blank"
+          rel="noopener noreferrer">reputesys</a>
+      </address>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mfon-Obong Umoh.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

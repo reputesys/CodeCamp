@@ -178,3 +178,18 @@ Blocking defects found:
 Recoverable to ~93 without new content (see fix order in the session message).
 W3C validator was rate-limited (429/502); last confirmed run was 0 messages on
 index.html at commit 9e87ee5. Re-run before submission.
+
+## HTML wrap-up published (2026-12-20)
+
+`docs/html/guide.md` — professional semantic HTML reference: document skeleton,
+landmarks + the section/article/div decision tree, headings, text semantics,
+lists, links, alt decision table, media, tables, forms, ARIA, paths, validation,
+do/don't checklist, 12 edge-decision answers.
+
+`docs/html/patterns/` — 7 complete specimens (personal site, blog article,
+business, school, agency, product page, admin dashboard), each commented with
+the decisions that matter. `docs/html/README.md` indexes them.
+
+All 7 pass strict html-validate (recommended + heading-level, no-dup-id,
+input-missing-label, wcag h30/h37/h63, no-deprecated-attr).
+Day 9 CV project remains at 79/100 with the fixes listed above outstanding.
